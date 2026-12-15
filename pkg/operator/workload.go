@@ -31,6 +31,8 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 )
 
+const injectionProfile = "vault.security.bank-vaults.io/injection-profile"
+const profileReload = "vault.security.bank-vaults.io/reload-on-change"
 const OptIn = "secrets-reloader.security.bank-vaults.io/reload-on-secret-change"
 const VaultRoleAnnotation = "secrets-reloader.security.bank-vaults.io/vault-role"
 const RevisionAnnotation = "secrets-reloader.security.bank-vaults.io/revision"
@@ -74,6 +76,9 @@ func workloadOf(obj interface{}) (Workload, error) {
 }
 func (w Workload) Key() string { return w.Kind + "/" + w.Name + "/" + string(w.UID) }
 func (w Workload) Enabled() bool {
+	if _, profiled := w.Template.Annotations[injectionProfile]; profiled {
+		return w.Template.Annotations[profileReload] == "true" && w.Object.GetDeletionTimestamp() == nil
+	}
 	return (w.Template.Annotations[OptIn] == "true" || w.Object.GetAnnotations()[OptIn] == "true") && w.Object.GetDeletionTimestamp() == nil
 }
 func annotation(a map[string]string, key, def string) string {

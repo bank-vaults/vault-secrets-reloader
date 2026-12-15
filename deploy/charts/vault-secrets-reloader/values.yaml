@@ -138,6 +138,8 @@ affinity: {}
 # -- Namespace-scoped operator mode.
 mode: namespaced
 namespaced:
+  # Set a controller-owned metadata reader role to enable injection profiles.
+  profileReloaderRole: ""
   # -- Manage the experimental CRD as a Helm template (kept on uninstall). Alternatively install config/crd/bases separately.
   installCRD: false
   # -- Required exact Vault origins. Never derived from workload annotations.

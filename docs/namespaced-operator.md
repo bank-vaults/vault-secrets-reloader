@@ -110,3 +110,24 @@ ClusterRoleBinding is installed only for CR discovery. Optional leader-election 
 Local tests use client-go fake clients and HTTP test servers. They cover status/patch crash windows, unknown patch outcome, failed-consumer retry, read recovery, UID changes, opt-out, scoped informer requests, missing/restored/revoked access, suspend/shutdown, leader startup/cancellation, cache bounds, deduplication and ten-tenant fairness. Tests use the Kubernetes CRD validation/CEL libraries and render the Helm chart without contacting a cluster. These do not prove real API-server RBAC or admission semantics.
 
 Before deployment, separately test actual authorization and denied cross-namespace access, RoleBinding creation by tenant GitOps, CRD installation/upgrade/admission, leader failover, API-server patch preconditions/status size, Vault auth and CA ACLs, dynamic informer scaling and Secrets Webhook end-to-end delivery. No supported-version or production-readiness claim follows from local tests alone.
+
+### Injection profiles (optional)
+
+When used with the Vault Secrets Webhook injection-profile CRD, set
+`namespaced.profileReloaderRole` to the metadata reader role bound to the
+controller ServiceAccount. The existing per-namespace opt-in and RoleBinding
+still apply. Configure the controller's default Vault address, namespace, CA
+and auth mount to match the webhook. The controller reads the current
+`VaultInjectionProfile` in the workload namespace with the `get` verb.
+
+Set these Pod template annotations on the workload:
+
+```yaml
+vault.security.bank-vaults.io/injection-profile: app
+vault.security.bank-vaults.io/reload-on-change: "true"
+```
+
+The profile must permit reload and match the workload's ServiceAccount. The
+controller follows only the unversioned paths in the profile. It uses its own
+role and projected token for metadata reads, and rechecks the profile before
+patching the workload. Removing permission drops the subscription on reconciliation.
