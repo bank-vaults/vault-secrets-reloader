@@ -131,3 +131,11 @@ The profile must permit reload and match the workload's ServiceAccount. The
 controller follows only the unversioned paths in the profile. It uses its own
 role and projected token for metadata reads, and rechecks the profile before
 patching the workload. Removing permission drops the subscription on reconciliation.
+
+## Third-party charts and SecretBinding
+
+The [companion webhook proposal](https://github.com/bank-vaults/vault-secrets-webhook/pull/1046) includes a runnable SecretBinding experiment for an already-installed Helm release. The application owner supplies a namespaced binding with a Deployment name, logical KV paths and an optional reload flag. Applying the backend example attaches two records to the backend alone. An optional worker binding uses a separate path and leaves automatic reload disabled.
+
+The experiment sets the existing reload-on-secret-change Pod template annotation and grants the released Reloader update access to the named Deployment. That mode polls secret data using its own Vault identity. The namespaced operator in this PR resolves VaultInjectionProfile and polls KV v2 metadata with its own configured role. The SecretBinding experiment uses the former mode. Running both against the same workload may cause duplicate rollouts.
+
+The webhook PR owns the experimental CRD, installation example and Helm upgrade, rotation and detach tests. This PR continues to own the namespaced operator integration. One question for maintainers is whether the metadata-only controller should consume SecretBinding directly once the workload API is agreed.
