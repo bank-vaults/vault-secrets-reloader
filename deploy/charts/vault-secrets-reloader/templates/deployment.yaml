@@ -66,6 +66,9 @@ spec:
             - -enable-json-log
             {{- end }}
             {{- if eq .Values.mode "namespaced" }}
+            {{- with .Values.namespaced.profileReloaderRole }}
+            - {{ printf "--profile-reloader-role=%s" . | quote }}
+            {{- end }}
             - {{ printf "--vault-address-allowlist=%s" (join "," .Values.namespaced.vaultAddressAllowlist) | quote }}
             - {{ printf "--allow-http-vault=%v" .Values.namespaced.allowHTTPVault | quote }}
             - {{ printf "--vault-jwt-file=%s" .Values.namespaced.vaultJWTFile | quote }}

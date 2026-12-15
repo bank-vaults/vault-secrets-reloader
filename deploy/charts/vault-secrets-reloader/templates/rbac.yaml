@@ -40,6 +40,11 @@ kind: ClusterRole
 metadata:
   name: {{ include "vault-secrets-reloader.namespaceRole" . }}
 rules:
+{{- if .Values.namespaced.profileReloaderRole }}
+  - apiGroups: ["vault.security.bank-vaults.io"]
+    resources: ["vaultinjectionprofiles"]
+    verbs: ["get"]
+{{- end }}
   - apiGroups: ["apps"]
     resources: ["deployments", "statefulsets", "daemonsets"]
     verbs: ["get", "list", "watch", "patch"]

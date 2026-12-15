@@ -11,6 +11,8 @@ secrets-reloader.security.bank-vaults.io/vault-role: "reloader-metadata-role"
 
 The named Vault role must permit the operator ServiceAccount and have metadata-only policies. Configure `namespaced.vaultAddressAllowlist` with the trusted Vault origins and install the CRD separately or set `namespaced.installCRD=true`. See `docs/namespaced-operator.md` in the source repository for setup and security details. Build and publish the corresponding operator image before installing this chart.
 
+See the injection profiles section in `docs/namespaced-operator.md` for the optional `namespaced.profileReloaderRole` setting.
+
 {{ define "chart.valuesTableHtml" }}
 
 The following table lists the configurable parameters of the Helm chart.

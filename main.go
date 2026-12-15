@@ -54,6 +54,7 @@ func main() {
 	flag.IntVar(&options.PerTenantWorkers, "poll-workers-per-namespace", options.PerTenantWorkers, "Per-namespace worker limit")
 	flag.Float64Var(&options.VaultQPS, "vault-qps", options.VaultQPS, "Request starts per second per Vault origin")
 	flag.StringVar(&options.JWTFile, "vault-jwt-file", options.JWTFile, "Projected controller JWT file for Vault login")
+	flag.StringVar(&options.ProfileReloaderRole, "profile-reloader-role", "", "Vault role used by the controller for approved injection profile metadata")
 	flag.StringVar(&options.CAFile, "vault-ca-file", os.Getenv("VAULT_CACERT"), "Platform-provided Vault CA bundle file")
 	flag.BoolVar(&options.AllowCASecrets, "allow-ca-secret-reads", false, "Explicitly enable approved local CA Secret reads")
 	flag.BoolVar(&options.AllowHTTP, "allow-http-vault", false, "Platform opt-in for HTTP Vault origins (development only)")

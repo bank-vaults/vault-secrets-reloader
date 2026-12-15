@@ -468,6 +468,9 @@ func (r *namespaceRuntime) problem(ctx context.Context, cr *api.VaultReloader, r
 	return fmt.Errorf("%s", reason)
 }
 
-func (r *namespaceRuntime) sourceFor(_ context.Context, w Workload) (Source, error) {
+func (r *namespaceRuntime) sourceFor(ctx context.Context, w Workload) (Source, error) {
+	if name, ok := w.Template.Annotations[injectionProfile]; ok {
+		return r.profileSource(ctx, w, name)
+	}
 	return parseSource(w, r.controller.options)
 }

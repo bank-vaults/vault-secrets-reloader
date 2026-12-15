@@ -25,38 +25,39 @@ import (
 )
 
 type Options struct {
-	PollInterval      time.Duration
-	ReconcileInterval time.Duration
-	AccessInterval    time.Duration
-	SyncTimeout       time.Duration
-	RequestTimeout    time.Duration
-	RetryMin          time.Duration
-	RetryMax          time.Duration
-	RolloutTimeout    time.Duration
-	MaxNamespaces     int
-	MaxTargets        int
-	MaxPaths          int
-	MaxStateBytes     int
-	MaxEntries        int
-	Workers           int
-	PerVaultWorkers   int
-	PerTenantWorkers  int
-	VaultQPS          float64
-	AllowedAddresses  []string
-	AllowHTTP         bool
-	JWTFile           string
-	AllowCASecrets    bool
-	AllowedCASecrets  []string // namespace/name, no wildcards
-	CAFile            string
-	DefaultAddress    string
-	DefaultNamespace  string
-	DefaultAuthMount  string
-	DefaultAuthMethod string
-	LeaderElection    bool
-	LeaderNamespace   string
-	LeaderName        string
-	Identity          string
-	Logger            *slog.Logger
+	PollInterval        time.Duration
+	ReconcileInterval   time.Duration
+	AccessInterval      time.Duration
+	SyncTimeout         time.Duration
+	RequestTimeout      time.Duration
+	RetryMin            time.Duration
+	RetryMax            time.Duration
+	RolloutTimeout      time.Duration
+	MaxNamespaces       int
+	MaxTargets          int
+	MaxPaths            int
+	MaxStateBytes       int
+	MaxEntries          int
+	Workers             int
+	PerVaultWorkers     int
+	PerTenantWorkers    int
+	VaultQPS            float64
+	AllowedAddresses    []string
+	AllowHTTP           bool
+	JWTFile             string
+	AllowCASecrets      bool
+	AllowedCASecrets    []string // namespace/name, no wildcards
+	CAFile              string
+	ProfileReloaderRole string
+	DefaultAddress      string
+	DefaultNamespace    string
+	DefaultAuthMount    string
+	DefaultAuthMethod   string
+	LeaderElection      bool
+	LeaderNamespace     string
+	LeaderName          string
+	Identity            string
+	Logger              *slog.Logger
 }
 
 func DefaultOptions() Options {
