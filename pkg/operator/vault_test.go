@@ -20,6 +20,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -34,8 +35,50 @@ import (
 	api "github.com/bank-vaults/vault-secrets-reloader/api/v1alpha1"
 	core "k8s.io/api/core/v1"
 	meta "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/util/yaml"
 	"k8s.io/client-go/kubernetes/fake"
 )
+
+func TestE2EWorkloadsUseApprovedSources(t *testing.T) {
+	options := DefaultOptions()
+	options.AllowedAddresses = []string{"https://vault.default.svc:8200"}
+	files, err := filepath.Glob("../../e2e/deploy/workloads/*.yaml")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("cannot find E2E workload fixtures: %v", err)
+	}
+	checked := 0
+	for _, file := range files {
+		data, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		decoder := yaml.NewYAMLOrJSONDecoder(bytes.NewReader(data), 4096)
+		for {
+			var obj struct {
+				meta.ObjectMeta `json:"metadata"`
+				Spec            struct {
+					Template core.PodTemplateSpec `json:"template"`
+				} `json:"spec"`
+			}
+			if err := decoder.Decode(&obj); errors.Is(err, io.EOF) {
+				break
+			} else if err != nil {
+				t.Fatalf("%s: %v", file, err)
+			}
+			workload := Workload{Namespace: "default", Object: &obj.ObjectMeta, Template: obj.Spec.Template}
+			if !workload.Enabled() {
+				continue
+			}
+			checked++
+			if _, err := parseSource(workload, options); err != nil {
+				t.Errorf("%s: %v", obj.Name, err)
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("no E2E workloads opted in to reloading")
+	}
+}
 
 func testOptions() Options {
 	o := DefaultOptions()

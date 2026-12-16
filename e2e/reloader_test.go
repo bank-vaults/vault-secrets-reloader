@@ -19,6 +19,7 @@ package e2e
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"testing"
 	"time"
@@ -189,6 +190,11 @@ func applyWorkloads() *features.FeatureBuilder {
 						continue
 					}
 					name, _, _ := unstructured.NestedString(target, "name")
+					phase, _, _ := unstructured.NestedString(target, "phase")
+					if phase == "UnsupportedConfiguration" {
+						message, _, _ := unstructured.NestedString(target, "message")
+						return false, fmt.Errorf("unsupported configuration for %s: %s", name, message)
+					}
 					_, observed, _ := unstructured.NestedString(target, "lastSuccessfulPoll")
 					if observed {
 						ready[name] = true
