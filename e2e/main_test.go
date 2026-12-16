@@ -156,7 +156,7 @@ func uninstallVaultOperator(ctx context.Context, cfg *envconf.Config) (context.C
 
 	err := manager.RunUninstall(
 		helm.WithName("vault-operator"),
-		helm.WithNamespace("default"),
+		helm.WithNamespace("vault-operator"),
 		helm.WithWait(),
 		helm.WithTimeout(defaultTimeout.String()),
 	)
