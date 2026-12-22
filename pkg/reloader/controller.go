@@ -78,7 +78,7 @@ func NewController(
 		daemonSetsLister:   daemonSetInformer.Lister(),
 		daemonSetsSynced:   daemonSetInformer.Informer().HasSynced,
 		statefulSetsLister: statefulSetInformer.Lister(),
-		statefulSetsSynced: deploymentInformer.Informer().HasSynced,
+		statefulSetsSynced: statefulSetInformer.Informer().HasSynced,
 		workloadSecrets:    newWorkloadSecrets(),
 		secretVersions:     make(map[string]int),
 	}
