@@ -208,5 +208,8 @@ func incrementReloadCountAnnotation(podTemplate *corev1.PodTemplateSpec) {
 		}
 	}
 
-	podTemplate.GetAnnotations()[ReloadCountAnnotationName] = version
+	if podTemplate.Annotations == nil {
+		podTemplate.Annotations = make(map[string]string)
+	}
+	podTemplate.Annotations[ReloadCountAnnotationName] = version
 }
