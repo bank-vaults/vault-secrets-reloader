@@ -21,6 +21,7 @@ ignored = [
 
   # Unsupported VCS
   "google.golang.org/protobuf",
+  "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go", # Apache 2.0
 ]
 
 [header]
