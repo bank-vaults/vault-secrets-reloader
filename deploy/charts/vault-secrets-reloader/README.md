@@ -16,6 +16,9 @@ secrets-reloader.security.bank-vaults.io/reload-on-secret-change: "true"
 
 ## Installing the Chart
 
+The default `mode: legacy` preserves the annotation and environment variable configuration.
+Existing releases can upgrade without setting `mode` or installing a CRD.
+
 **Prepare Kubernetes namespace**
 
 You can prepare a separate namespace for Vault Secrets Reloader beforehand, create it automatically if not yet exist with appending `--create-namespace` to the installation Helm command, or just use the one already created for Secrets Webhook.
@@ -60,6 +63,7 @@ The following table lists the configurable parameters of the Helm chart.
 
 | Parameter | Type | Default | Description |
 | --- | ---- | ------- | ----------- |
+| `mode` | string | `"legacy"` | Controller mode. Only legacy is currently supported. |
 | `logLevel` | string | `"info"` | Log level |
 | `enableJSONLog` | bool | `false` | Use JSON log format instead of text |
 | `image.repository` | string | `"ghcr.io/bank-vaults/vault-secrets-reloader"` | Container image repo that contains the Reloader Controller |

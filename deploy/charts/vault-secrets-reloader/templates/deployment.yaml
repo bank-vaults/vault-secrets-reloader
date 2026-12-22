@@ -1,3 +1,7 @@
+{{- /* Reject unsupported modes even when schema validation is skipped. Older releases may omit mode. */ -}}
+{{- if and (hasKey .Values "mode") (ne (toString .Values.mode) "legacy") -}}
+{{- fail "only mode=legacy is currently supported" -}}
+{{- end -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:

@@ -211,9 +211,15 @@ func installVaultSecretsReloader(ctx context.Context, cfg *envconf.Config) (cont
 		chart = v
 	}
 
+	// Exercise upgrades from a chart whose saved values have no mode key.
+	installChart := chart
+	if from := os.Getenv("HELM_UPGRADE_FROM"); from != "" {
+		installChart = from
+	}
+
 	err := manager.RunInstall(
 		helm.WithName("vault-secrets-reloader"),
-		helm.WithChart(chart),
+		helm.WithChart(installChart),
 		helm.WithNamespace("bank-vaults-infra"),
 		helm.WithArgs("--set", "image.tag="+version, "--set", "logLevel=debug", "--set", "collectorSyncPeriod=15s", "--set", "reloaderRunPeriod=15s", "--set", "env.VAULT_ROLE=reloader", "--set", "env.VAULT_ADDR=https://vault.default.svc.cluster.local:8200", "--set", "env.VAULT_TLS_SECRET=vault-tls", "--set", "env.VAULT_TLS_SECRET_NS=bank-vaults-infra"),
 		helm.WithWait(),
@@ -221,6 +227,20 @@ func installVaultSecretsReloader(ctx context.Context, cfg *envconf.Config) (cont
 	)
 	if err != nil {
 		return ctx, fmt.Errorf("installing vault-secrets-reloader: %w", err)
+	}
+
+	if installChart != chart {
+		err = manager.RunUpgrade(
+			helm.WithName("vault-secrets-reloader"),
+			helm.WithChart(chart),
+			helm.WithNamespace("bank-vaults-infra"),
+			helm.WithArgs("--reuse-values"),
+			helm.WithWait(),
+			helm.WithTimeout(defaultTimeout.String()),
+		)
+		if err != nil {
+			return ctx, fmt.Errorf("upgrading vault-secrets-reloader: %w", err)
+		}
 	}
 
 	return ctx, nil
