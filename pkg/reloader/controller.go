@@ -158,8 +158,9 @@ func (c *Controller) handleObject(obj interface{}) {
 		return
 	}
 
-	// Process workload, skip if reload annotation not present
+	// Process workload, stop tracking it if reload annotation not present
 	if podTemplateSpec.GetAnnotations()[SecretReloadAnnotationName] != "true" {
+		c.workloadSecrets.Delete(workloadData)
 		return
 	}
 	c.logger.Debug(fmt.Sprintf("Processing workload: %#v", workloadData))
@@ -167,7 +168,7 @@ func (c *Controller) handleObject(obj interface{}) {
 }
 
 // handleObjectDelete will take any resource implementing metav1.Object and deletes
-// it from the shared store if it is a workload and has the reload annotation set.
+// it from the shared store if it is a workload.
 func (c *Controller) handleObjectDelete(obj interface{}) {
 	var object metav1.Object
 	var ok bool
@@ -186,29 +187,21 @@ func (c *Controller) handleObjectDelete(obj interface{}) {
 	}
 
 	var workloadData workload
-	var podTemplateSpec corev1.PodTemplateSpec
 	switch o := object.(type) {
 	case *appsv1.Deployment:
 		workloadData = workload{name: o.GetName(), namespace: o.GetNamespace(), kind: DeploymentKind}
-		podTemplateSpec = o.Spec.Template
 
 	case *appsv1.DaemonSet:
 		workloadData = workload{name: o.GetName(), namespace: o.GetNamespace(), kind: DaemonSetKind}
-		podTemplateSpec = o.Spec.Template
 
 	case *appsv1.StatefulSet:
 		workloadData = workload{name: o.GetName(), namespace: o.GetNamespace(), kind: StatefulSetKind}
-		podTemplateSpec = o.Spec.Template
 
 	default:
 		c.logger.Error("error decoding object, invalid type")
 		return
 	}
 
-	// Delete workload, skip if reload annotation not present
-	if podTemplateSpec.GetAnnotations()[SecretReloadAnnotationName] != "true" {
-		return
-	}
 	c.logger.Debug(fmt.Sprintf("Deleting workload from store: %#v", workloadData))
 	c.workloadSecrets.Delete(workloadData)
 }

@@ -29,6 +29,13 @@ func TestIncrementReloadCountAnnotation(t *testing.T) {
 		expectedAnnotations map[string]string
 	}{
 		{
+			name:        "missing annotations should add annotation",
+			annotations: nil,
+			expectedAnnotations: map[string]string{
+				ReloadCountAnnotationName: "1",
+			},
+		},
+		{
 			name:        "no annotation should add annotation",
 			annotations: map[string]string{},
 			expectedAnnotations: map[string]string{

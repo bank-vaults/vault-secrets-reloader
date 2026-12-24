@@ -86,6 +86,7 @@ func (c *Controller) collectWorkloadSecrets(workload workload, template corev1.P
 
 	if len(vaultSecretPaths) == 0 {
 		collectorLogger.Debug("No Vault secret paths found in container env vars")
+		c.workloadSecrets.Delete(workload)
 		return
 	}
 	collectorLogger.Debug(fmt.Sprintf("Vault secret paths found: %v", vaultSecretPaths))
