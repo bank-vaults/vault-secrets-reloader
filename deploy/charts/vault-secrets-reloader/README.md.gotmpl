@@ -16,6 +16,9 @@ secrets-reloader.security.bank-vaults.io/reload-on-secret-change: "true"
 
 ## Installing the Chart
 
+The chart defaults to `mode: annotation`. Existing releases can upgrade without
+setting `mode` or changing workload annotations and Vault environment variables.
+
 **Prepare Kubernetes namespace**
 
 You can prepare a separate namespace for Vault Secrets Reloader beforehand, create it automatically if not yet exist with appending `--create-namespace` to the installation Helm command, or just use the one already created for Secrets Webhook.
