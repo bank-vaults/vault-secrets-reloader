@@ -2,8 +2,8 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-# -- Controller mode. Only legacy is currently supported.
-mode: legacy
+# -- Controller mode for workloads that opt in through annotations.
+mode: annotation
 
 # -- Log level
 logLevel: info

@@ -37,10 +37,8 @@ To get familiarized, check out [how Reloader fits in the Bank-Vaults ecosystem](
 
 ### Configuration
 
-The default controller mode is `legacy`. Omitting `--mode` or passing `--mode=legacy`
-uses the existing collector and reloader. Existing Helm values, Vault environment
-variables and workload annotations work without a CRD. The binary and chart reject
-`namespaced` until the operator is available.
+The controller defaults to `--mode=annotation`. Existing Helm values, Vault
+environment variables and workload annotations continue to work without changes.
 
 Reloader needs to access the Vault instance on its own, so make sure you set the correct environment variables through
 the Helm chart (you can check the list of environmental variables accepted for creating a Vault client

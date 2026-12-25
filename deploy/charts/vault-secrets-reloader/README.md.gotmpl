@@ -16,8 +16,8 @@ secrets-reloader.security.bank-vaults.io/reload-on-secret-change: "true"
 
 ## Installing the Chart
 
-The default `mode: legacy` preserves the annotation and environment variable configuration.
-Existing releases can upgrade without setting `mode` or installing a CRD.
+The chart defaults to `mode: annotation`. Existing releases can upgrade without
+setting `mode` or changing workload annotations and Vault environment variables.
 
 **Prepare Kubernetes namespace**
 

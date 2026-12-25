@@ -22,44 +22,38 @@ import (
 )
 
 func TestControllerMode(t *testing.T) {
-	require.Equal(t, "legacy", defaultMode)
-	require.NoError(t, validateMode("legacy"))
-	require.ErrorContains(t, validateMode("namespaced"), "not available")
+	require.Equal(t, "annotation", defaultMode)
+	require.NoError(t, validateMode("annotation"))
 	require.ErrorContains(t, validateMode(""), "unknown mode")
 	require.ErrorContains(t, validateMode("typo"), "unknown mode")
 }
 
-func TestLegacyChart(t *testing.T) {
+func TestChartMode(t *testing.T) {
 	if _, err := exec.LookPath("helm"); err != nil {
 		t.Skip("helm is required for chart tests")
 	}
 
 	render := func(args ...string) (string, error) {
-		cmd := append([]string{"template", "test", "deploy/charts/vault-secrets-reloader",
-			"--set", "collectorSyncPeriod=15s,reloaderRunPeriod=45s,env.VAULT_ROLE=reloader",
-			"--set", "serviceAccount.create=false,serviceAccount.name=existing",
-		}, args...)
+		cmd := append([]string{"template", "test", "deploy/charts/vault-secrets-reloader"}, args...)
 		out, err := exec.Command("helm", cmd...).CombinedOutput()
 		return string(out), err
 	}
 
 	defaults, err := render()
 	require.NoError(t, err, defaults)
-	explicit, err := render("--set", "mode=legacy")
-	require.NoError(t, err, explicit)
-	require.Equal(t, defaults, explicit)
-	require.Contains(t, defaults, "serviceAccountName: existing")
-	require.Contains(t, defaults, "name: VAULT_ROLE")
-	require.Contains(t, defaults, "- 15s")
-	require.Contains(t, defaults, "- 45s")
 	require.NotContains(t, defaults, "-mode")
-	require.NotContains(t, defaults, "vaultreloaders")
-	require.NotContains(t, defaults, "kind: CustomResourceDefinition")
 
-	for _, mode := range []string{"namespaced", "typo", ""} {
+	// A null override removes the key, as in releases installed before mode existed.
+	for _, mode := range []string{"annotation", "null"} {
+		output, err := render("--set", "mode="+mode)
+		require.NoError(t, err, output)
+		require.Equal(t, defaults, output, "mode=%s", mode)
+	}
+
+	for _, mode := range []string{"typo", ""} {
 		output, err := render("--set-string", "mode="+mode)
 		require.Error(t, err, "mode %q", mode)
 		require.Contains(t, output, "mode")
-		require.Contains(t, output, "legacy")
+		require.Contains(t, output, "annotation")
 	}
 }

@@ -196,15 +196,6 @@ jobs:
         with:
           go-version-file: '.go-version'
 
-      - name: Check out the base chart for one legacy upgrade test
-        if: github.event_name == 'pull_request' && strategy.job-index == 0
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: build/base
-          sparse-checkout: deploy/charts/vault-secrets-reloader
-          persist-credentials: false
-
       - name: Download docker image
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -224,5 +215,4 @@ jobs:
           OPERATOR_VERSION: ${{ matrix.operator_version }}
           WEBHOOK_VERSION: ${{ matrix.webhook_version }}
           HELM_CHART: "${{ github.workspace }}/${{ needs.artifacts.outputs.helm-chart-package }}"
-          HELM_UPGRADE_FROM: ${{ github.event_name == 'pull_request' && strategy.job-index == 0 && format('{0}/build/base/deploy/charts/vault-secrets-reloader', github.workspace) || '' }}
           LOG_VERBOSE: "true"

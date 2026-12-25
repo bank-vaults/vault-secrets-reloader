@@ -34,25 +34,21 @@ import (
 )
 
 const (
-	defaultMode              = "legacy"
+	defaultMode              = "annotation"
 	defaultSyncPeriod        = 30 * time.Second
 	defaultReloaderRunPeriod = 60 * time.Second
 )
 
 func validateMode(mode string) error {
-	switch mode {
-	case "legacy":
-		return nil
-	case "namespaced":
-		return fmt.Errorf("namespaced mode is not available yet")
-	default:
-		return fmt.Errorf("unknown mode %q: supported mode is legacy", mode)
+	if mode != defaultMode {
+		return fmt.Errorf("unknown mode %q: supported mode is %s", mode, defaultMode)
 	}
+	return nil
 }
 
 func main() {
 	// Register CLI flags
-	mode := flag.String("mode", defaultMode, "Controller mode (legacy)")
+	mode := flag.String("mode", defaultMode, "Controller mode")
 	collectorSyncPeriod := flag.Duration("collector-sync-period", defaultSyncPeriod,
 		"Determines the minimum frequency at which watched resources are reconciled")
 	reloaderRunPeriod := flag.Duration("reloader-run-period", defaultReloaderRunPeriod,

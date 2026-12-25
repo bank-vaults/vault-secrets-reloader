@@ -4,7 +4,7 @@
   "properties": {
     "mode": {
       "type": "string",
-      "enum": ["legacy"]
+      "enum": ["annotation"]
     }
   }
 }
