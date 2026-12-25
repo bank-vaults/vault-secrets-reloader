@@ -62,6 +62,10 @@ file](https://github.com/bank-vaults/vault-secrets-reloader/blob/main/e2e/deploy
 
 ## Development
 
+The [experimental VaultReloader API](examples/namespaced/README.md) includes
+examples and instructions for generating and testing the CRD. The current
+annotation controller does not watch these resources.
+
 Install [Go](https://go.dev/dl/) on your computer then run `make deps` to install the rest of the
 dependencies.
 

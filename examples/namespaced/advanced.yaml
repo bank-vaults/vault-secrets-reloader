@@ -1,0 +1,25 @@
+apiVersion: secrets-reloader.security.bank-vaults.io/v1alpha1
+kind: VaultReloader
+metadata:
+  name: default
+  namespace: team-a
+spec:
+  source:
+    type: VaultKVv2
+    pollInterval: 1m
+  destinations:
+    - kind: Deployment
+      selector:
+        matchLabels:
+          environment: production
+    - kind: StatefulSet
+    - kind: DaemonSet
+  strategy:
+    match:
+      type: WorkloadReferences
+    update:
+      type: PatchPodTemplate
+    wait:
+      type: Parallel
+      maxConcurrentRollouts: 5
+      timeout: 10m
