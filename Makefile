@@ -80,6 +80,24 @@ helm-chart: ## Build Helm chart
 	@mkdir -p build
 	helm package -d build/ deploy/charts/vault-secrets-reloader
 
+##@ API
+
+CONTROLLER_GEN = go run sigs.k8s.io/controller-tools/cmd/controller-gen@v0.23.0
+SETUP_ENVTEST = go run sigs.k8s.io/controller-runtime/tools/setup-envtest@v0.25.3
+
+.PHONY: generate-api
+generate-api: ## Generate DeepCopy methods
+	$(CONTROLLER_GEN) object paths=./api/...
+
+.PHONY: manifests
+manifests: ## Generate the VaultReloader CRD
+	$(CONTROLLER_GEN) crd paths=./api/... output:crd:artifacts:config=config/crd/bases
+
+.PHONY: test-api
+test-api: ## Run API tests against an isolated Kubernetes API server
+	assets="$$($(SETUP_ENVTEST) use -p path 1.38.0)" && \
+		KUBEBUILDER_ASSETS="$$assets" go test -count=1 -v ./api/...
+
 ##@ Checks
 
 .PHONY: check
@@ -135,7 +153,7 @@ license-check: ## Run license check
 ##@ Autogeneration
 
 .PHONY: generate
-generate: gen-helm-docs ## Generate manifests, code, and docs resources
+generate: gen-helm-docs generate-api manifests ## Generate manifests, code, and docs resources
 
 .PHONY: gen-helm-docs
 gen-helm-docs: ## Generate Helm chart documentation

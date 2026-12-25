@@ -62,8 +62,16 @@ jobs:
           restore-keys: |
             ${{ github.job }}-${{ runner.os }}-go-
 
+      - name: Verify generated API files
+        run: |
+          make generate-api manifests
+          git diff --exit-code -- api/v1alpha1 config/crd/bases
+
       - name: Test
         run: make test
+
+      - name: Test the VaultReloader API
+        run: make test-api
 
   lint:
     name: Lint

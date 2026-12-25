@@ -1,0 +1,7 @@
+apiVersion: secrets-reloader.security.bank-vaults.io/v1alpha1
+kind: VaultReloader
+metadata:
+  name: default
+  namespace: team-a
+spec:
+  suspend: true
