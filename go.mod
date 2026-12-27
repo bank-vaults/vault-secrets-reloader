@@ -3,7 +3,7 @@ module github.com/bank-vaults/vault-secrets-reloader
 go 1.27.1
 
 require (
-	github.com/bank-vaults/secrets-webhook v0.5.0
+	github.com/bank-vaults/secrets-webhook v0.6.0
 	github.com/bank-vaults/vault-operator v1.25.0
 	github.com/bank-vaults/vault-sdk v0.13.0
 	github.com/hashicorp/vault/api v1.23.0

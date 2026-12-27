@@ -15,8 +15,8 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkY
 github.com/aws/aws-sdk-go v1.34.0/go.mod h1:5zCpMtNQVjRREroY7sYe8lOMRSxkhG6MZveU8YkpAk0=
 github.com/aws/aws-sdk-go v1.55.8 h1:JRmEUbU52aJQZ2AjX4q4Wu7t4uZjOu71uyNmaWlUkJQ=
 github.com/aws/aws-sdk-go v1.55.8/go.mod h1:ZkViS9AqA6otK+JBBNH2++sx1sgxrPKcSzPPvQkUtXk=
-github.com/bank-vaults/secrets-webhook v0.5.0 h1:YjfOfvUT+UzjquQWKZ8NcwGrkJS3V/I12ZNwzCCy5NA=
-github.com/bank-vaults/secrets-webhook v0.5.0/go.mod h1:+Agn0rVVfzLk2Y5EQPsGQhBcM0OpyDFM0Gt/xNeBdYs=
+github.com/bank-vaults/secrets-webhook v0.6.0 h1:N9EQr+FdjuJO8owq1Xsf+dtc2s2xRAAb4ElmbL064DE=
+github.com/bank-vaults/secrets-webhook v0.6.0/go.mod h1:+Agn0rVVfzLk2Y5EQPsGQhBcM0OpyDFM0Gt/xNeBdYs=
 github.com/bank-vaults/vault-operator v1.25.0 h1:smn5HSZBAZSL+kTnnIAnL5fE5OJo37B47dIosFP1SBU=
 github.com/bank-vaults/vault-operator v1.25.0/go.mod h1:Ixe9ZOBU/e26rfb1OYJU5JabAz/KsjX6qWNYGsVnkvM=
 github.com/bank-vaults/vault-sdk v0.13.0 h1:Nxq+BrmqxlFnWc22jArNSbDwov63IzN3s91EfOxzwgo=
